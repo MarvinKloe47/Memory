@@ -48,21 +48,18 @@
     }
 }
 
-/* THEMES – müssen außerhalb von .card stehen! */
-.theme--food .tile__face--front {
-    background-image: url("/src/assets/food/card_back.svg");
-}
+/* THEMES – müssen außerhalb von .tile stehen! */
+$card-backs: (
+    food: "/src/assets/food/card_back.svg",
+    da: "/src/assets/da/card_back.svg",
+    game: "/src/assets/game/card_back.svg",
+    it: "/src/assets/it/card_back.svg"
+);
 
-.theme--da .tile__face--front {
-    background-image: url("/src/assets/da/card_back.svg");
-}
-
-.theme--game .tile__face--front {
-    background-image: url("/src/assets/game/card_back.svg");
-}
-
-.theme--it .tile__face--front {
-    background-image: url("/src/assets/it/card_back.svg");
+@each $theme, $asset in $card-backs {
+    .theme--#{$theme} .tile__face--front {
+        background-image: url(#{$asset});
+    }
 }
 
 /* Cheat Mode */

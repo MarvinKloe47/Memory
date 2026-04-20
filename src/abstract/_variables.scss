@@ -12,70 +12,77 @@ $player-orange: #F58E39;
     --exit-icon-hover: url('/src/assets/exit_hover.svg');
 }
 
-.theme--it {
-    --exit-icon: url('/src/assets/it/exit.svg');
-    --exit-icon-hover: url('/src/assets/it/exit_hover.svg');
-    --back-icon: url('/src/assets/it/back.svg');
-    --back-icon-hover: url('/src/assets/it/back_hover.svg');
-    --winner-icon: url('/src/assets/it/winner.svg');
-    --home-icon: url('/src/assets/it/home.svg');
-    --backgroundTheme: #303131;
-    --backgroundHeader: #303131;
-    --backgroundScore: #FFFFFF;
-    --backgroundOver: #303131;
-    --backgroundWin: #303131;
-    --currentFont: "Red Rose";
-    --currentColor: #FFFFFF;
-    --gameOverColor: #4DD5BC;
-}
+$themes: (
+    it: (
+        exit-icon: url('/src/assets/it/exit.svg'),
+        exit-icon-hover: url('/src/assets/it/exit_hover.svg'),
+        back-icon: url('/src/assets/it/back.svg'),
+        back-icon-hover: url('/src/assets/it/back_hover.svg'),
+        trophy-icon: url('/src/assets/it/winner.svg'),
+        home-icon: url('/src/assets/it/home.svg'),
+        backgroundTheme: #303131,
+        backgroundHeader: #303131,
+        backgroundScore: #FFFFFF,
+        backgroundOver: #303131,
+        backgroundWin: #303131,
+        currentFont: "Red Rose",
+        currentColor: #FFFFFF,
+        gameOverColor: #4DD5BC
+    ),
+    game: (
+        exit-icon: url('/src/assets/game/exit.svg'),
+        exit-icon-hover: url('/src/assets/game/exit_hover.svg'),
+        back-icon: url('/src/assets/game/back.svg'),
+        back-icon-hover: url('/src/assets/game/back_hover.svg'),
+        trophy-icon: url('/src/assets/game/winner.svg'),
+        home-icon: url('/src/assets/game/home.svg'),
+        backgroundTheme: #294F60,
+        backgroundHeader: #FD96C933,
+        backgroundScore: #FFFFFF,
+        backgroundOver: #294F60,
+        backgroundWin: #294F60,
+        currentFont: "Orbitron",
+        currentColor: #FFFFFF,
+        gameOverColor: #ED1B76
+    ),
+    da: (
+        exit-icon: url('/src/assets/da/exit.svg'),
+        exit-icon-hover: url('/src/assets/da/exit_hover.svg'),
+        back-icon: url('/src/assets/da/back.svg'),
+        back-icon-hover: url('/src/assets/da/back_hover.svg'),
+        trophy-icon: url('/src/assets/da/winner.svg'),
+        home-icon: url('/src/assets/da/home.svg'),
+        backgroundTheme: #FFFFFF,
+        backgroundHeader: #F0F3F4,
+        backgroundScore: #FFFFFF,
+        backgroundOver: #1E7594,
+        backgroundWin: #1E7594,
+        currentFont: "Figtree",
+        currentColor: #1E7594,
+        gameOverColor: #FD5B4F
+    ),
+    food: (
+        exit-icon: url('/src/assets/food/exit.svg'),
+        exit-icon-hover: url('/src/assets/food/exit_hover.svg'),
+        back-icon: url('/src/assets/food/back.svg'),
+        back-icon-hover: url('/src/assets/food/back_hover.svg'),
+        trophy-icon: url('/src/assets/food/winner.svg'),
+        home-icon: url('/src/assets/food/home.svg'),
+        backgroundTheme: #FFFFFF,
+        backgroundHeader: #F0E5D9,
+        backgroundScore: #FFFFFF,
+        backgroundOver: #F3832D,
+        backgroundWin: #F6F6F6,
+        currentFont: "Klee One",
+        currentColor: #A45212,
+        gameOverColor: #FD5B4F
+    )
+);
 
-.theme--game {
-    --exit-icon: url('/src/assets/game/exit.svg');
-    --exit-icon-hover: url('/src/assets/game/exit_hover.svg');
-    --back-icon: url('/src/assets/game/back.svg');
-    --back-icon-hover: url('/src/assets/game/back_hover.svg');
-    --winner-icon: url('/src/assets/game/winner.svg');
-    --home-icon: url('/src/assets/game/home.svg');
-    --backgroundTheme: #294F60;
-    --backgroundHeader: #FD96C933;
-    --backgroundScore: #FFFFFF;
-    --backgroundOver: #294F60;
-    --backgroundWin: #294F60;
-    --currentFont: "Orbitron";
-    --currentColor: #FFFFFF;
-    --gameOverColor: #ED1B76;
-}
-
-.theme--da {
-    --exit-icon: url('/src/assets/da/exit.svg');
-    --exit-icon-hover: url('/src/assets/da/exit_hover.svg');
-    --back-icon: url('/src/assets/da/back.svg');
-    --back-icon-hover: url('/src/assets/da/back_hover.svg');
-    --winner-icon: url('/src/assets/da/winner.svg');
-    --home-icon: url('/src/assets/da/home.svg');
-    --backgroundTheme: #FFFFFF;
-    --backgroundHeader: #F0F3F4;
-    --backgroundScore: #FFFFFF;
-    --backgroundOver: #1E7594;
-    --backgroundWin: #1E7594;
-    --currentFont: "Figtree";
-    --currentColor: #1E7594;
-    --gameOverColor: #FD5B4F;
-}
-
-.theme--food {
-    --exit-icon: url('/src/assets/food/exit.svg');
-    --exit-icon-hover: url('/src/assets/food/exit_hover.svg');
-    --back-icon: url('/src/assets/food/back.svg');
-    --back-icon-hover: url('/src/assets/food/back_hover.svg');
-    --winner-icon: url('/src/assets/food/winner.svg');
-    --home-icon: url('/src/assets/food/home.svg');
-    --backgroundTheme: #FFFFFF;
-    --backgroundHeader: #F0E5D9;
-    --backgroundScore: #FFFFFF;
-    --backgroundOver: #F3832D;
-    --backgroundWin: #F6F6F6;
-    --currentFont: "Klee One";
-    --currentColor: #A45212;
-    --gameOverColor: #FD5B4F;
+@each $name, $tokens in $themes {
+    .theme--#{$name} {
+        @each $token, $value in $tokens {
+            --#{$token}: #{$value};
+        }
+    }
 }
