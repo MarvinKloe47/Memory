@@ -1,10 +1,10 @@
-export {};
+import {
+    GameSettings,
+    normalizeBoardSize,
+    readStoredSettings
+} from "./core/game-settings";
 
-interface GameSettings {
-    theme: string;
-    player: string;
-    boardSize: number;
-}
+export {};
 
 interface GameState {
     deck: number[];
@@ -31,46 +31,6 @@ const dom = {
     orangeScore: document.getElementById("tally-orange") as HTMLSpanElement,
     turnIcon: document.getElementById("turn-icon") as HTMLImageElement
 };
-
-/**
- * Loads game settings from sessionStorage.
- */
-function loadSettings(): GameSettings {
-    const data = sessionStorage.getItem("gameSettings");
-    if (!data) return getDefaultSettings();
-    try {
-        const parsed = JSON.parse(data) as Partial<GameSettings>;
-        return normalizeSettings(parsed);
-    } catch {
-        return getDefaultSettings();
-    }
-}
-
-function getDefaultSettings(): GameSettings {
-    return { theme: "game", player: "Blue", boardSize: 16 };
-}
-
-function normalizeSettings(input: Partial<GameSettings>): GameSettings {
-    const theme = normalizeTheme(input.theme);
-    const player = normalizePlayer(input.player);
-    const boardSize = normalizeBoardSize(input.boardSize);
-    return { theme, player, boardSize };
-}
-
-function normalizeTheme(theme: string | undefined): string {
-    const allowed = new Set(["game", "it", "da", "food"]);
-    if (theme && allowed.has(theme)) return theme;
-    return "game";
-}
-
-function normalizePlayer(player: string | undefined): "Blue" | "Orange" {
-    return player === "Orange" ? "Orange" : "Blue";
-}
-
-function normalizeBoardSize(size: number | undefined): number {
-    if (size === 24 || size === 36) return size;
-    return 16;
-}
 
 /**
  * Initializes the game field container.
@@ -276,7 +236,7 @@ function initDialogEvents(): void {
  * Private initializer for the game page.
  */
 function initGame(): void {
-    config = loadSettings();
+    config = readStoredSettings();
     document.body.classList.add(`theme--${config.theme}`);
     initBoard();
     applyGridClass();
