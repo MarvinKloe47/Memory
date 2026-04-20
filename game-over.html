@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
+    <link rel="stylesheet" href="/src/styles/style.scss">
+    <title>Game Over</title>
+
+    <script type="module" src="/src/scripts/game-over.ts" defer></script>
+</head>
+
+<body data-page="game-over">
+    <main class="game-over-view">
+        <header class="game-over-view__header">
+            <h1 class="game-over-view__title">GAME OVER</h1>
+            <p class="game-over-view__subtitle">Final score</p>
+        </header>
+
+        <section class="game-over-view__scores" aria-label="Final scores">
+            <div class="score-pill score-pill--blue">
+                <span class="score-pill__value" id="score-blue-final">0</span>
+            </div>
+            <div class="score-pill score-pill--orange">
+                <span class="score-pill__value" id="score-orange-final">0</span>
+            </div>
+        </section>
+    </main>
+
+    
+</body>
+
+</html>

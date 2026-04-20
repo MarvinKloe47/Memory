@@ -1,0 +1,53 @@
+@use '../../abstract/mixins' as *;
+@use '../../abstract/variables' as *;
+@use '../../base/font' as *;
+
+.game-over-view {
+    @include flex-center(column, 30px);
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--backgroundOver);
+    color: white;
+    text-align: center;
+    padding: 40px;
+
+    &__header {
+        @include flex-center(column, 10px);
+    }
+
+    &__title {
+        font-size: 72px;
+        font-family: 'Red Rose';
+        margin: 0;
+        color: var(--gameOverColor);
+    }
+
+    &__subtitle {
+        font-size: 32px;
+        margin: 10px 0 30px 0;
+    }
+
+    &__scores {
+        @include flex-center(row, 40px);
+        background-color: white;
+        padding: 12px 12px;
+    }
+}
+
+.score-pill {
+    @include flex-center(column, 10px);
+    font-size: 48px;
+    font-weight: bold;
+
+    &__value {
+        font-size: 64px;
+    }
+
+    &--blue {
+        color: $player-blue;
+    }
+
+    &--orange {
+        color: $player-orange;
+    }
+}

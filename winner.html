@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
+    <link rel="stylesheet" href="/src/styles/style.scss">
+    <title>Winner</title>
+
+    <script type="module" src="/src/scripts/winner.ts" defer></script>
+</head>
+<body data-page="winner">
+    <main class="winner-view">
+        <section class="winner-view__content" aria-label="Winner announcement">
+            <h1 id="winner-title" class="winner-view__title" aria-live="polite"></h1>
+            <div class="winner-view__badge" aria-hidden="true"></div>
+        </section>
+        <div class="winner-view__actions">
+            <button class="button--home" id="winner-home" type="button" aria-label="Go to home"></button>
+        </div>
+    </main>
+</body>
+
+</html>

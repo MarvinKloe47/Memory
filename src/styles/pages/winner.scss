@@ -1,0 +1,43 @@
+@use '../../abstract/mixins' as *;
+@use '../../abstract/variables' as *;
+@use '../../base/font' as *;
+
+.winner-view {
+    @include flex-center(column, 40px);
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--backgroundWin);
+    text-align: center;
+    padding: 40px;
+
+    &__content {
+        @include flex-center(column, 40px);
+    }
+
+    &__title {
+        font-size: 48px;
+        font-family: 'Red Rose';
+        margin: 0;
+
+        &--blue {
+            color: $player-blue;
+        }
+
+        &--orange {
+            color: $player-orange;
+        }
+    }
+
+    &__badge {
+        width: 200px;
+        height: 200px;
+        background-image: var(--trophy-icon);
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    &__actions {
+        @include flex-center(row, 0);
+    }
+}

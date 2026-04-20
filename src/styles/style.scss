@@ -5,6 +5,8 @@
 @use './pages/start.scss';
 @use './pages/settings.scss';
 @use './pages/game.scss';
+@use './pages/winner.scss';
+@use './pages/game-over.scss';
 
 * {
     margin: 0;
