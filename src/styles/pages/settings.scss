@@ -217,3 +217,17 @@ $primary: #dede64;
         filter: grayscale(1);
     }
 }
+
+.button--primary {
+    @include flex-center(row, 8px);
+    background-color: #F0EA6E;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+
+    .button__text {
+        font-family: 'Red Rose Bold';
+        color: #303131;
+    }
+}
