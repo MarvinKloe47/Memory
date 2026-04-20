@@ -1,27 +1,14 @@
 import "./styles/style.scss";
 
-const app = document.querySelector<HTMLDivElement>("#app");
+const SETTINGS_URL = "./settings.html";
+const BUTTON_ID = "btn-settings";
 
-if (!app) {
-	throw new Error("App root #app was not found.");
+function initHome(): void {
+    const button = document.getElementById(BUTTON_ID);
+    if (!button) return;
+    button.addEventListener("click", () => {
+        window.location.href = SETTINGS_URL;
+    });
 }
 
-app.innerHTML = `
-	<main class="home">
-		<img
-			class="home__controller"
-			src="/src/assets/stadia_controller.png"
-			alt=""
-			aria-hidden="true"
-		/>
-
-		<section class="hero" aria-label="Memory game start section">
-			<p class="hero__eyebrow">It's play time.</p>
-			<h1 class="hero__title">Ready to play?</h1>
-
-			<button class="hero__play" type="button" aria-label="Start game">
-				<span class="hero__playLabel">Play</span>
-			</button>
-		</section>
-	</main>
-`;
+initHome();
