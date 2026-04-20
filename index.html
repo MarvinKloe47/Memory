@@ -11,7 +11,7 @@
         <p class="start__subtitle">It's play time.</p>
         <p class="start__title">Ready to play?</p>
         </section>
-        <button class="button button--play" type="button" aria-label="Play">
+        <button class="button button--play" id="btn-settings" type="button" aria-label="Play">
             <img class="button__icon" src="/src/assets/btnStart-controller.svg" alt="">
             <span class="button__text">Play</span>
             <img class="button__arrow" src="/src/assets/btnStart-arrow.svg" alt="">
@@ -19,4 +19,12 @@
     </main>
 </body>
 <script type="module" src="/src/main.ts"></script>
+<script>
+    const settingsButton = document.getElementById("btn-settings");
+    if (settingsButton) {
+        settingsButton.addEventListener("click", () => {
+            window.location.href = "./settings.html";
+        });
+    }
+</script>
 </html>

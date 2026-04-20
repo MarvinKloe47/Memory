@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory - Settings</title>
+    <link rel="stylesheet" href="/src/styles/style.scss">
+</head>
+<body data-page="prefs">
+      <main class="prefs">
+          <header class="prefs__header">
+            <h1>Settings</h1>
+        </header>
+        <div class="prefs__layout">
+            <form class="prefs__form">
+
+                <fieldset>
+                    <legend>
+                        <img src="/src/assets/setting_theme.svg" alt="palette-icon">
+                        Game themes
+                    </legend>
+             <!--      <label>
+                        <input type="radio" name="theme" value="CodeVibesTheme">
+                        Code vibes theme
+                    </label>--> 
+                    <label>
+                        <input type="radio" name="theme" value="GamingTheme">
+                        Gaming Theme
+                    </label>
+                    <label>
+                        <input type="radio" name="theme" value="DAProjectsTheme">
+                        DA Projects Theme
+                    </label>
+                    <label>
+                        <input type="radio" name="theme" value="FoodsTheme">
+                        Foods theme
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>
+                        <img src="/src/assets/setting_player.svg" alt="pawn-icon">
+                        Choose Player
+                    </legend>
+                    <label>
+                        <input type="radio" name="player" value="Blue">
+                        Blue
+                    </label>
+                    <label>
+                        <input type="radio" name="player" value="Orange">
+                        Orange
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>
+                        <img src="/src/assets/setting_boardSize.svg" alt="board-icon">
+                        Board Size
+                    </legend>
+                    <label>
+                        <input type="radio" name="board" value="16">
+                        16 Cards
+                    </label>
+                    <label>
+                        <input type="radio" name="board" value="24">
+                        24 Cards
+                    </label>
+                    <label>
+                        <input type="radio" name="board" value="36">
+                        36 Cards
+                    </label>
+                </fieldset>
+
+            </form>
+
+            <div class="prefs__side">
+                <img class="prefs__preview" src="" alt="theme-preview">
+                <section class="prefs__summary">
+                    <ul>
+                        <li>Code Vibes Theme</li>
+                        <li>Blue</li>
+                        <li>16 Cards</li>
+                    </ul>
+                    <button class="button button--launch button--primary" id="btn-launch" disabled>
+                        <img class="button__icon" src="/src/assets/start.svg" alt="icon-play">
+                        <span class="button__text">Start</span>
+                    </button>
+                    
+                </section>
+            </div>
+        </div>
+    </main>
+    
+</body>
+<script type="module" src="/src/scripts/settings.ts"></script>
+</html>
