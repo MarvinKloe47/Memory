@@ -2,6 +2,11 @@
 @use '../../abstract/variables' as *;
 @use '../../base/font' as *;
 
+$score-gap: 20px;
+$score-mark-size: 10px;
+$score-stub: 31px;
+$score-notch: 12px;
+
 .arena {
     @include flex-start(column, 54px);
     align-items: center;
@@ -38,23 +43,23 @@
         }
 
         ul {
-            @include flex-start(row, 20px);
+            @include flex-start(row, $score-gap);
             list-style: none;
             font-size: 24px;
         }
 
         li {
             position: relative;
-            margin-left: 31px;
+            margin-left: $score-stub;
 
             &::before {
                 content: "";
                 position: absolute;
                 top: 50%;
-                left: -31px;
+                left: -$score-stub;
                 transform: translateY(-50%);
                 border-radius: 2px;
-                border: 10px solid;
+                border: $score-mark-size solid;
                 border-color: inherit;
             }
 
@@ -62,10 +67,10 @@
                 content: "";
                 position: absolute;
                 top: 50%;
-                left: -12px;
+                left: -$score-notch;
                 transform: translateY(-50%);
                 border: solid transparent;
-                border-width: 10px 0 10px 8px;
+                border-width: $score-mark-size 0 $score-mark-size 8px;
                 border-left-color: inherit;
             }
         }
@@ -120,10 +125,6 @@
     }
 }
 
-.tile {
-    height: 120px;
-    aspect-ratio: 1/1;
-}
 
 .modal {
     border: none;
@@ -153,7 +154,7 @@
 .arena__turn {
     display: flex;
     align-items: center;
-    gap: 12px; // Abstand zwischen Text und Icon
+    gap: 12px; 
 }
 
 #turn-icon {
