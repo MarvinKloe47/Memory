@@ -1,7 +1,7 @@
 import "../styles/style.scss";
 
+import type { SettingsDraft } from "./core/game-settings";
 import {
-    SettingsDraft,
     getThemeKey,
     getThemeLabel,
     getThemePreview,
@@ -31,33 +31,23 @@ const ui = {
     launchButton: document.getElementById(DOM.launch) as HTMLButtonElement | null,
     previewImage: document.querySelector<HTMLImageElement>(DOM.preview),
     summaryList: document.querySelector(DOM.summary),
+    form: document.querySelector<HTMLFormElement>(".prefs__form"),
     themeRadios: document.querySelectorAll<HTMLInputElement>(DOM.themeInputs),
     playerRadios: document.querySelectorAll<HTMLInputElement>(DOM.playerInputs),
     boardRadios: document.querySelectorAll<HTMLInputElement>(DOM.boardInputs)
 };
 
 function initSettings(): void {
-    bindRadios(ui.themeRadios, value => {
-        draft.themeValue = value;
-        refreshUI();
-    });
-    bindRadios(ui.playerRadios, value => {
-        draft.player = normalizePlayer(value);
-        refreshUI();
-    });
-    bindRadios(ui.boardRadios, value => {
-        draft.boardSize = normalizeBoardSize(Number(value));
-        refreshUI();
-    });
+    wireFormChange();
     wireLaunch();
     wireThemePreview();
     wireSelectionHighlight();
     refreshUI();
 }
 
-function bindRadios(inputs: NodeListOf<HTMLInputElement>, onPick: (value: string) => void): void {
-    inputs.forEach(input => {
-        input.addEventListener("change", () => onPick(input.value));
+function wireFormChange(): void {
+    ui.form?.addEventListener("change", () => {
+        refreshUI();
     });
 }
 
@@ -80,9 +70,23 @@ function persistSettings(): void {
 }
 
 function refreshUI(): void {
+    syncDraftFromForm();
     updatePreview();
     updateSummary();
     updateLaunchState();
+}
+
+function syncDraftFromForm(): void {
+    draft.themeValue = getCheckedValue(DOM.themeInputs);
+    const playerValue = getCheckedValue(DOM.playerInputs);
+    const boardValue = getCheckedValue(DOM.boardInputs);
+    draft.player = playerValue ? normalizePlayer(playerValue) : null;
+    draft.boardSize = boardValue ? normalizeBoardSize(Number(boardValue)) : null;
+}
+
+function getCheckedValue(selector: string): string | null {
+    const input = document.querySelector<HTMLInputElement>(`${selector}:checked`);
+    return input?.value ?? null;
 }
 
 function updateLaunchState(): void {

@@ -1,5 +1,5 @@
+import type { GameSettings } from "./core/game-settings";
 import {
-    GameSettings,
     normalizeBoardSize,
     readStoredSettings
 } from "./core/game-settings";

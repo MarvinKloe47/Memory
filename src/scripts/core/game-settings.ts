@@ -29,25 +29,25 @@ const THEME_CHOICES: ThemeChoice[] = [
         value: "CodeVibesTheme",
         key: "it",
         label: "Code Vibes Theme",
-        preview: new URL("../assets/themeIT.svg", import.meta.url).href
+        preview: new URL("../../assets/themeIT.svg", import.meta.url).href
     },
     {
         value: "GamingTheme",
         key: "game",
         label: "Gaming Theme",
-        preview: new URL("../assets/themeGaming.svg", import.meta.url).href
+        preview: new URL("../../assets/themeGaming.svg", import.meta.url).href
     },
     {
         value: "DAProjectsTheme",
         key: "da",
         label: "DA Projects Theme",
-        preview: new URL("../assets/themeDA.svg", import.meta.url).href
+        preview: new URL("../../assets/themeDA.svg", import.meta.url).href
     },
     {
         value: "FoodsTheme",
         key: "food",
         label: "Foods Theme",
-        preview: new URL("../assets/themeFood.svg", import.meta.url).href
+        preview: new URL("../../assets/themeFood.svg", import.meta.url).href
     }
 ];
 
