@@ -1,0 +1,71 @@
+@use "../abstract/mixins" as *;
+
+@include generate-card-images("food", "food", 18);
+@include generate-card-images("da", "da", 18);
+@include generate-card-images("game", "game", 18);
+@include generate-card-images("it", "it", 18);
+
+.tile {
+    height: 120px;
+    aspect-ratio: 1/1;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    &__core {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    &__face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+    }
+
+    &__face--front {
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    &__face--back {
+        transform: rotateY(180deg);
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    &.is-flipped .tile__core {
+        transform: rotateY(180deg);
+    }
+
+    &.is-matched {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+}
+
+/* THEMES – müssen außerhalb von .card stehen! */
+.theme--food .tile__face--front {
+    background-image: url("/src/assets/food/card_back.svg");
+}
+
+.theme--da .tile__face--front {
+    background-image: url("/src/assets/da/card_back.svg");
+}
+
+.theme--game .tile__face--front {
+    background-image: url("/src/assets/game/card_back.svg");
+}
+
+.theme--it .tile__face--front {
+    background-image: url("/src/assets/it/card_back.svg");
+}
+
+/* Cheat Mode */
+.tile.cheat-reveal .tile__core {
+    transform: rotateY(180deg) !important;
+}
