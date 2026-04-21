@@ -1,4 +1,4 @@
-import { readJson } from "./storage";
+import { readJson } from "./storage.js";
 
 type ThemeSettings = {
     theme?: string;

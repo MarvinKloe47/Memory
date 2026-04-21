@@ -1,5 +1,5 @@
-import { readString } from "./core/storage";
-import { applyTheme } from "./core/theme";
+import { readString } from "./core/storage.js";
+import { applyTheme } from "./core/theme.js";
 
 export {};
 

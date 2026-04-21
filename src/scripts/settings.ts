@@ -1,6 +1,6 @@
 import "../styles/style.scss";
 
-import type { SettingsDraft } from "./core/game-settings";
+import type { SettingsDraft } from "./core/game-settings.js";
 import {
     getThemeKey,
     getThemeLabel,
@@ -8,7 +8,7 @@ import {
     normalizeBoardSize,
     normalizePlayer,
     writeStoredSettings
-} from "./core/game-settings";
+} from "./core/game-settings.js";
 
 export {};
 

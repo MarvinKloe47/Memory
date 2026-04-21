@@ -1,4 +1,4 @@
-import { readJson, writeJson } from "./storage";
+import { readJson, writeJson } from "./storage.js";
 
 export type ThemeKey = "game" | "it" | "da" | "food";
 export type PlayerKey = "Blue" | "Orange";

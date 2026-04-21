@@ -1,5 +1,5 @@
-import { readNumber } from "./core/storage";
-import { applyTheme } from "./core/theme";
+import { readNumber } from "./core/storage.js";
+import { applyTheme } from "./core/theme.js";
 
 export {};
 

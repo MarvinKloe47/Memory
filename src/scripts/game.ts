@@ -1,8 +1,8 @@
-import type { GameSettings } from "./core/game-settings";
+import type { GameSettings } from "./core/game-settings.js";
 import {
     normalizeBoardSize,
     readStoredSettings
-} from "./core/game-settings";
+} from "./core/game-settings.js";
 
 export {};
 
