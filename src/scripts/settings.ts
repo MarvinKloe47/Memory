@@ -218,4 +218,4 @@ function syncSelectionHighlights(): void {
     });
 }
 
-initSettings();
+document.addEventListener("DOMContentLoaded", initSettings, { once: true });

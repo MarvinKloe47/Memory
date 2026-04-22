@@ -89,45 +89,91 @@ function initState(): void {
  */
 function renderBoard(): void {
     if (!board) return;
-    const fragment = document.createDocumentFragment();
-    round.deck.forEach(id => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = `tile tile--${config.theme}-${id}`;
-        card.dataset.image = String(id);
+    const cards = round.deck.map(createCardElement);
+    board.replaceChildren(...cards);
+}
 
-        const inner = document.createElement("div");
-        inner.className = "tile__core";
+/**
+ * Creates a single card button for the board.
+ *
+ * @param id Card image identifier.
+ * @returns Fully prepared tile button.
+ */
+function createCardElement(id: number): HTMLButtonElement {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `tile tile--${config.theme}-${id}`;
+    card.dataset.image = String(id);
+    card.append(createCardCore());
+    return card;
+}
 
-        const front = document.createElement("div");
-        front.className = "tile__face tile__face--front";
+/**
+ * Creates the inner wrapper containing both tile faces.
+ *
+ * @returns Tile core wrapper.
+ */
+function createCardCore(): HTMLDivElement {
+    const inner = document.createElement("div");
+    inner.className = "tile__core";
+    inner.append(createCardFace("front"), createCardFace("back"));
+    return inner;
+}
 
-        const back = document.createElement("div");
-        back.className = "tile__face tile__face--back";
-
-        inner.append(front, back);
-        card.append(inner);
-        fragment.append(card);
-    });
-    board.replaceChildren(fragment);
+/**
+ * Creates one face for a memory tile.
+ *
+ * @param side Visual side that should be rendered.
+ * @returns Tile face element.
+ */
+function createCardFace(side: "front" | "back"): HTMLDivElement {
+    const face = document.createElement("div");
+    face.className = `tile__face tile__face--${side}`;
+    return face;
 }
 
 /**
  * Attaches a single delegated click handler to the board.
  */
 function addCardEvents(): void {
-    if (!board) return;
-    board.addEventListener("click", e => {
-        const card = (e.target as HTMLElement).closest(".tile") as HTMLButtonElement;
-        if (!card || round.locked || card === round.pickA) return;
-        card.classList.add("is-flipped");
-        if (!round.pickA) {
-            round.pickA = card;
-            return;
-        }
-        round.pickB = card;
-        checkMatch();
-    });
+    board?.addEventListener("click", handleBoardClick);
+}
+
+/**
+ * Handles delegated clicks on memory tiles.
+ *
+ * @param event Click event bubbling from the board.
+ */
+function handleBoardClick(event: Event): void {
+    const target = event.target as HTMLElement;
+    const card = target.closest(".tile") as HTMLButtonElement | null;
+    if (!canFlipCard(card)) return;
+    flipCard(card);
+}
+
+/**
+ * Checks whether a card is allowed to flip.
+ *
+ * @param card Candidate tile button.
+ * @returns True when the click should be processed.
+ */
+function canFlipCard(card: HTMLButtonElement | null): card is HTMLButtonElement {
+    return Boolean(card && !round.locked && card !== round.pickA);
+}
+
+/**
+ * Flips the card and advances the pick state.
+ *
+ * @param card Tile button selected by the player.
+ */
+function flipCard(card: HTMLButtonElement): void {
+    card.classList.add("is-flipped");
+    if (!round.pickA) {
+        round.pickA = card;
+        return;
+    }
+    round.pickB = card;
+    checkMatch();
 }
 
 /**
@@ -264,4 +310,4 @@ export function startGame(): void {
     initGame();
 }
 
-startGame();
+document.addEventListener("DOMContentLoaded", startGame, { once: true });

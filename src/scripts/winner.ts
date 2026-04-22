@@ -33,6 +33,14 @@ const TITLE_CLASSES = {
 } as const;
 
 /**
+ * Text and modifier class used for winner announcements.
+ */
+type WinnerPresentation = {
+    text: string;
+    className?: string;
+};
+
+/**
  * Boots the winner screen.
  */
 function initWinner(): void {
@@ -47,22 +55,33 @@ function initWinner(): void {
 function updateTitle(): void {
     const title = document.getElementById(DOM_IDS.title);
     if (!title) return;
-    const winner = readWinner();
+    const presentation = getWinnerPresentation(readWinner());
     title.classList.remove(...Object.values(TITLE_CLASSES));
+    title.textContent = presentation.text;
+    if (presentation.className) title.classList.add(presentation.className);
+}
 
-    if (winner === "Blue") {
-        title.textContent = "Blue Player";
-        title.classList.add(TITLE_CLASSES.Blue);
-        return;
-    }
+/**
+ * Resolves the final title copy and optional color class.
+ *
+ * @param winner Winner value stored after the game.
+ * @returns Presentation data for the winner title.
+ */
+function getWinnerPresentation(winner: WinnerValue): WinnerPresentation {
+    if (winner === "Blue") return buildWinnerPresentation("Blue Player", TITLE_CLASSES.Blue);
+    if (winner === "Orange") return buildWinnerPresentation("Orange Player", TITLE_CLASSES.Orange);
+    return { text: "It's a Draw!" };
+}
 
-    if (winner === "Orange") {
-        title.textContent = "Orange Player";
-        title.classList.add(TITLE_CLASSES.Orange);
-        return;
-    }
-
-    title.textContent = "It's a Draw!";
+/**
+ * Builds a winner presentation object with title text and modifier class.
+ *
+ * @param text Title text shown on the winner screen.
+ * @param className Modifier class for the winner color.
+ * @returns Winner presentation object.
+ */
+function buildWinnerPresentation(text: string, className: string): WinnerPresentation {
+    return { text, className };
 }
 
 /**
@@ -71,9 +90,14 @@ function updateTitle(): void {
 function wireHome(): void {
     const button = document.getElementById(DOM_IDS.home);
     if (!button) return;
-    button.addEventListener("click", () => {
-        window.location.href = "../index.html";
-    });
+    button.addEventListener("click", redirectToHome);
+}
+
+/**
+ * Returns from the winner screen to the landing page.
+ */
+function redirectToHome(): void {
+    window.location.href = "../index.html";
 }
 
 /**
@@ -87,4 +111,4 @@ function readWinner(): WinnerValue {
     return "Draw";
 }
 
-initWinner();
+document.addEventListener("DOMContentLoaded", initWinner, { once: true });

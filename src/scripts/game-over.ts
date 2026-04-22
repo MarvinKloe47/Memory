@@ -53,4 +53,4 @@ function scheduleRedirect(): void {
     }, REDIRECT_MS);
 }
 
-initGameOver();
+document.addEventListener("DOMContentLoaded", initGameOver, { once: true });
