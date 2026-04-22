@@ -20,13 +20,17 @@ $primary: #dede64;
     }
 
     &__subtitle {
-        font-family: 'Almarai';
+        font-family: 'Almarai Regular', 'Almarai', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-synthesis: none;
         font-size: 48px;
         opacity: 0.8;
     }
 
     &__title {
-        font-family: 'Red Rose Bold';
+        font-family: 'Red Rose';
+        font-weight: 700;
         font-size: 140px;
         line-height: 1;
     }
@@ -35,9 +39,9 @@ $primary: #dede64;
 
 .button--play {
     @include flex-center(row, 20px);
-    background-color: $primary;
-    padding: 20px 40px;
-    border-radius: 12px;
+    background-color: #F0EA6E;
+    padding: 20px 24px;
+    border-radius: 0;
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -50,7 +54,8 @@ $primary: #dede64;
     }
 
     .button__text {
-        font-family: 'Red Rose Bold';
+        font-family: 'Red Rose';
+        font-weight: 700;
         font-size: 40px;
         color: $background;
     }
