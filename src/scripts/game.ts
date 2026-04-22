@@ -6,6 +6,9 @@ import {
 
 export {};
 
+/**
+ * Mutable runtime state for a single game session.
+ */
 interface GameState {
     deck: number[];
     pickA: HTMLButtonElement | null;
@@ -22,6 +25,9 @@ let round: GameState;
 let board: HTMLElement | null = null;
 let peekMode = false;
 
+/**
+ * Cached DOM references used by the game page.
+ */
 const dom = {
     modal: document.getElementById("exit-modal") as HTMLDialogElement,
     exitTrigger: document.getElementById("exit-trigger") as HTMLButtonElement,
@@ -33,7 +39,7 @@ const dom = {
 };
 
 /**
- * Initializes the game field container.
+ * Resolves the game board element used for rendering cards.
  */
 function initBoard(): void {
     board = document.getElementById("board");
@@ -41,7 +47,7 @@ function initBoard(): void {
 }
 
 /**
- * Applies the correct grid layout class.
+ * Applies the correct grid class for the selected board size.
  */
 function applyGridClass(): void {
     if (!board) return;
@@ -51,7 +57,10 @@ function applyGridClass(): void {
 }
 
 /**
- * Creates a shuffled deck of card IDs.
+ * Creates a shuffled deck with pairs for the requested board size.
+ *
+ * @param size Total number of cards that should be rendered.
+ * @returns Shuffled deck containing matching pairs.
  */
 function createDeck(size: number): number[] {
     const ids = Array.from({ length: size / 2 }, (_, i) => i + 1);
@@ -60,7 +69,7 @@ function createDeck(size: number): number[] {
 }
 
 /**
- * Initializes the game state.
+ * Creates the initial round state from the current settings.
  */
 function initState(): void {
     round = {
@@ -76,7 +85,7 @@ function initState(): void {
 }
 
 /**
- * Renders the game board.
+ * Renders the current deck into clickable card buttons.
  */
 function renderBoard(): void {
     if (!board) return;
@@ -104,7 +113,7 @@ function renderBoard(): void {
 }
 
 /**
- * Adds card click handling.
+ * Attaches a single delegated click handler to the board.
  */
 function addCardEvents(): void {
     if (!board) return;
@@ -122,7 +131,7 @@ function addCardEvents(): void {
 }
 
 /**
- * Updates the current player icon.
+ * Updates the current player icon shown in the header.
  */
 function updatePlayerDisplay(): void {
     if (!dom.turnIcon) return;
@@ -138,7 +147,7 @@ function updatePlayerDisplay(): void {
 }
 
 /**
- * Checks if the selected cards match.
+ * Compares the two selected cards and dispatches the result.
  */
 function checkMatch(): void {
     const match = round.pickA!.dataset.image === round.pickB!.dataset.image;
@@ -146,7 +155,7 @@ function checkMatch(): void {
 }
 
 /**
- * Updates the score display.
+ * Writes the live score values into the header.
  */
 function updateScore(): void {
     if (dom.blueScore) dom.blueScore.textContent = round.scoreBlue.toString();
@@ -154,7 +163,7 @@ function updateScore(): void {
 }
 
 /**
- * Handles a successful match.
+ * Locks matched cards in place and awards a point to the active player.
  */
 function disableCards(): void {
     round.pickA!.style.pointerEvents = "none";
@@ -168,7 +177,7 @@ function disableCards(): void {
 }
 
 /**
- * Handles a failed match.
+ * Flips unmatched cards back and hands the turn to the other player.
  */
 function unflipCards(): void {
     round.locked = true;
@@ -182,7 +191,7 @@ function unflipCards(): void {
 }
 
 /**
- * Resets temporary card selection.
+ * Clears the temporary selection state for the next turn.
  */
 function resetTurn(): void {
     round.pickA = null;
@@ -191,7 +200,7 @@ function resetTurn(): void {
 }
 
 /**
- * Ends the game and stores results.
+ * Finalizes the round, stores the result and opens the game-over screen.
  */
 function endGame(): void {
     const winner =
@@ -207,7 +216,7 @@ function endGame(): void {
 }
 
 /**
- * Enables cheat mode.
+ * Toggles a reveal mode when the user presses the C key.
  */
 function initCheatMode(): void {
     document.addEventListener("keydown", e => {
@@ -222,7 +231,7 @@ function initCheatMode(): void {
 }
 
 /**
- * Initializes dialog events.
+ * Wires the exit dialog controls in the sticky header.
  */
 function initDialogEvents(): void {
     dom.exitTrigger?.addEventListener("click", () => dom.modal.showModal());
@@ -233,7 +242,7 @@ function initDialogEvents(): void {
 }
 
 /**
- * Private initializer for the game page.
+ * Boots the complete game page using the stored settings.
  */
 function initGame(): void {
     config = readStoredSettings();
