@@ -14,8 +14,18 @@
         @include flex-center(column, 40px);
     }
 
+    &__subtitle {
+        margin: 0;
+        color: white;
+        font-family: var(--currentFont);
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.02em;
+    }
+
     &__title {
-        font-size: 48px;
+        font-size: 64px;
         font-family: 'Red Rose';
         margin: 0;
 

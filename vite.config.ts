@@ -6,10 +6,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: "index.html",
-        settings: "settings.html",
-        game: "game.html",
-        gameOver: "game-over.html",
-        winner: "winner.html"
+        settings: "pages/settings.html",
+        game: "pages/game.html",
+        gameOver: "pages/game-over.html",
+        winner: "pages/winner.html"
       }
     }
   }

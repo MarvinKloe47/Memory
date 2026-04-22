@@ -33,13 +33,13 @@ function updateTitle(): void {
     title.classList.remove(...Object.values(TITLE_CLASSES));
 
     if (winner === "Blue") {
-        title.textContent = "Blue Wins!";
+        title.textContent = "Blue Player";
         title.classList.add(TITLE_CLASSES.Blue);
         return;
     }
 
     if (winner === "Orange") {
-        title.textContent = "Orange Wins!";
+        title.textContent = "Orange Player";
         title.classList.add(TITLE_CLASSES.Orange);
         return;
     }
@@ -51,7 +51,7 @@ function wireHome(): void {
     const button = document.getElementById(DOM_IDS.home);
     if (!button) return;
     button.addEventListener("click", () => {
-        window.location.href = "./index.html";
+        window.location.href = "../index.html";
     });
 }
 

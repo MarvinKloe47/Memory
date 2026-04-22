@@ -43,6 +43,7 @@ function initSettings(): void {
     wireThemePreview();
     wireSelectionHighlight();
     refreshUI();
+    syncSelectionHighlights();
 }
 
 function wireFormChange(): void {
@@ -141,6 +142,14 @@ function highlightSelected(radio: HTMLInputElement): void {
     if (!fieldset) return;
     fieldset.querySelectorAll("label").forEach(label => label.classList.remove("selected"));
     radio.closest("label")?.classList.add("selected");
+}
+
+function syncSelectionHighlights(): void {
+    document.querySelectorAll("fieldset").forEach(fieldset => {
+        fieldset.querySelectorAll("label").forEach(label => label.classList.remove("selected"));
+        const checked = fieldset.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+        checked?.closest("label")?.classList.add("selected");
+    });
 }
 
 initSettings();

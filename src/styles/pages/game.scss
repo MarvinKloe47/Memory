@@ -27,6 +27,7 @@ $score-notch: 12px;
         background-color: var(--backgroundHeader);
         box-shadow: 0px 4px 9px 4px var(--backgroundHeader);
         max-width: 1200px;
+        border-radius: 12px;
     }
 
     &__scoreboard {
@@ -78,7 +79,7 @@ $score-notch: 12px;
 
     &__turn {
         color: white;
-        font-size: 26px;
+        font-size: 30px;
         margin-right: 39px;
 
         &--blue {
@@ -156,11 +157,60 @@ $score-notch: 12px;
 .arena__turn {
     display: flex;
     align-items: center;
-    gap: 12px; 
+    gap: 12px;
+    transform: translateY(-4px);
+}
+
+.theme--game {
+    .arena__bar {
+        width: min(calc(100% - 64px), 1040px);
+        padding: 28px 56px;
+        top: 16px;
+        border-radius: 12px;
+    }
+
+    .arena__scoreboard {
+        padding: 20px 24px;
+        border-radius: 12px;
+
+        li {
+            margin-left: 0;
+            font-weight: 700;
+
+            &::before,
+            &::after {
+                content: none;
+            }
+        }
+
+        ul {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        img {
+            width: 34px;
+            height: 34px;
+        }
+    }
+
+    .turn-label {
+        font-family: 'Orbitron';
+        font-weight: 700;
+        font-style: normal;
+        font-size: 32px;
+        line-height: 1;
+        letter-spacing: 0.07em;
+    }
+
+    #turn-icon {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 #turn-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     display: block;
 }
